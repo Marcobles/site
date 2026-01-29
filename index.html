@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEYOND THE VEIL GAME STUDIO LLC | Advanced Digital Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --studio-blue: #00d2ff;
+            --studio-indigo: #4f46e5;
+            --deep-obsidian: #0a0a0c;
+            --panel-bg: #111114;
+            --text-slate: #94a3b8;
+            --white: #ffffff;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Outfit', sans-serif; line-height: 1.6; color: var(--text-slate); background: var(--deep-obsidian); overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Syne', sans-serif; text-transform: uppercase; color: var(--white); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 30px; }
+
+        /* 1. HERO SCREEN */
+        .hero { 
+            height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            background: linear-gradient(rgba(10, 10, 12, 0.8), rgba(10, 10, 12, 0.9)), 
+                        url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
+            border-bottom: 1px solid #1e1e24;
+        }
+        .hero h1 { font-size: clamp(2.5rem, 8vw, 5.5rem); line-height: 0.9; margin-bottom: 25px; letter-spacing: -2px; }
+        .hero p { font-size: 1.2rem; letter-spacing: 4px; font-weight: 300; text-transform: uppercase; color: var(--studio-blue); border-left: 3px solid var(--studio-indigo); padding-left: 20px; }
+
+        /* SECTION UTILS */
+        section { padding: 120px 0; }
+        .tagline { color: var(--studio-indigo); font-weight: 600; font-size: 0.85rem; letter-spacing: 6px; text-transform: uppercase; margin-bottom: 15px; display: block; }
+        .section-title { font-size: 3rem; margin-bottom: 50px; color: var(--white); }
+
+        /* 2. ABOUT US (TAMPA IDENTITY) */
+        .about-wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; align-items: center; }
+        .about-text p { font-size: 1.15rem; color: var(--text-slate); margin-bottom: 25px; font-weight: 300; }
+
+        /* 3. SERVICES (DIGITAL ARCHITECTURE) */
+        .services { background: #0c0c0e; }
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .service-card { padding: 60px; background: var(--panel-bg); border: 1px solid #1e1e24; transition: var(--transition); }
+        .service-card:hover { transform: translateY(-10px); border-color: var(--studio-blue); box-shadow: 0 20px 40px -20px rgba(0, 210, 255, 0.3); }
+        .service-card h3 { margin-bottom: 20px; font-size: 1.6rem; }
+
+        /* 4. TECHNICAL EDGE */
+        .edge-block { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .edge-item h3 { font-size: 1.4rem; margin-bottom: 20px; color: var(--studio-blue); display: flex; align-items: center; gap: 15px; }
+        .edge-item h3::before { content: "//"; font-size: 0.9rem; opacity: 0.5; }
+
+        /* 5. PROCESS PIPELINE */
+        .process { background: var(--deep-obsidian); border-top: 1px solid #1e1e24; }
+        .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; }
+        .process-step { position: relative; }
+        .step-num { font-size: 5rem; font-family: 'Syne'; color: rgba(79, 70, 229, 0.05); position: absolute; top: -50px; left: 0; }
+        .process-step h3 { margin-bottom: 20px; position: relative; z-index: 1; }
+
+        /* 6. CONTACT FORM */
+        .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; }
+        .form-group { margin-bottom: 30px; }
+        .form-group label { display: block; font-weight: 600; font-size: 0.8rem; margin-bottom: 12px; text-transform: uppercase; color: var(--studio-blue); letter-spacing: 2px; }
+        .form-control { width: 100%; padding: 20px; background: #111114; border: 1px solid #1e1e24; color: var(--white); font-family: inherit; transition: var(--transition); }
+        .form-control:focus { border-color: var(--studio-indigo); outline: none; }
+        .submit-btn { padding: 20px 50px; background: var(--studio-indigo); color: var(--white); border: none; font-family: 'Syne'; font-weight: 800; cursor: pointer; transition: var(--transition); width: 100%; text-transform: uppercase; letter-spacing: 3px; }
+        .submit-btn:hover { background: var(--studio-blue); color: var(--deep-obsidian); }
+
+        /* 7. FOOTER */
+        footer { padding: 100px 0 50px; background: #050507; color: #4b5563; border-top: 1px solid #1e1e24; }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 80px; }
+        .footer-brand h2 { color: var(--white); font-size: 2.2rem; margin-bottom: 20px; }
+        .footer-info strong { color: var(--studio-blue); text-transform: uppercase; font-size: 0.8rem; display: block; margin-bottom: 6px; letter-spacing: 2px; }
+        .copyright { margin-top: 80px; text-align: center; font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.02); padding-top: 40px; letter-spacing: 2px; }
+
+        @media (max-width: 992px) {
+            .about-wrap, .process-grid, .edge-block, .contact-wrap, .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Beyond the Veil</h1>
+            <p>Studio Design | Advanced Computer Systems & Software Logic</p>
+        </div>
+    </header>
+
+    <section>
+        <div class="container">
+            <div class="about-wrap">
+                <div class="about-text">
+                    <span class="tagline">The Enterprise</span>
+                    <h2 class="section-title">Technical Integrity in Tampa, Florida</h2>
+                    <p>Located in the heart of Tampa, Beyond the Veil Game Studio LLC is a professional technical services firm specializing in the digital gaming sector. We combine computational rigor with strategic design to build integrated digital environments.</p>
+                    <p>Under the leadership of Key Principal Marc A Robles, we operate within the "Professional, Scientific, and Technical Services" sector, delivering specialized design solutions and custom programming for global industries.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=1000" alt="Core Infrastructure" style="width:100%; border: 1px solid var(--studio-blue); padding: 20px; background: var(--panel-bg);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="container">
+            <span class="tagline">Capabilities</span>
+            <h2 class="section-title">Digital Solutions</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <h3>Systems Design</h3>
+                    <p>Engineering integrated digital environments and technical frameworks for complex system integration.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Custom Programming</h3>
+                    <p>Development of bespoke source code and high-performance applications within the gaming and software sectors.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Technical Consulting</h3>
+                    <p>Professional scientific consulting and strategic management for technical project requirements.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process">
+        <div class="container">
+            <span class="tagline">Workflow</span>
+            <h2 class="section-title">Development Protocol</h2>
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="step-num">01</div>
+                    <h3>Technical Audit</h3>
+                    <p>Comprehensive analysis of technical constraints and architectural requirements.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">02</div>
+                    <h3>Iterative Logic</h3>
+                    <p>Agile development of software applications balancing efficiency with computational accuracy.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">03</div>
+                    <h3>System Deployment</h3>
+                    <p>Final transition to live systems, ensuring total project integrity and long-term viability.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="contact-wrap">
+                <div>
+                    <span class="tagline">Connect</span>
+                    <h2 class="section-title">Initiate Inquiry</h2>
+                    <p>Contact our Tampa headquarters to discuss systems design, specialized programming, or technical consulting.</p>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label>Secure Email</label>
+                            <input type="email" class="form-control" placeholder="info@beyondtheveilgamestudio.pro">
+                        </div>
+                        <div class="form-group">
+                            <label>Project Brief</label>
+                            <textarea class="form-control" rows="5" placeholder="Outline your technical objectives..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Execute Link</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h2>Beyond the Veil</h2>
+                    <p>Structural Intelligence. Florida Reliability.</p>
+                </div>
+                <div class="footer-info">
+                    <p><strong>Headquarters:</strong> 3407 W Beach St, Tampa, FL, 33607-2107 United States</p>
+                    <p><strong>Primary Contact:</strong> info@beyondtheveilgamestudio.pro</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 BEYOND THE VEIL GAME STUDIO LLC. All Rights Reserved. Principal: Marc A Robles.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
